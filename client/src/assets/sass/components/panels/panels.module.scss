@@ -45,6 +45,12 @@
             padding-top: 2rem;
             @include flex(center, flex-start, column, 6rem);
 
+            button {
+                padding: 1rem;
+                border-radius: 1rem;
+                border: 1px solid var(--light-blue-color);
+                background-color: #103db923;
+            }
 
         }
     }
