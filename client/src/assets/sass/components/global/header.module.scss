@@ -8,8 +8,8 @@
     top: 0;
     z-index: 20;
     @include dim_width(calc(100% - 29rem));
-    @include dim_height(6rem);
-    background-color: var(--secondary-color);
+    @include dim_height(8rem);
+    background-color: var(--white-color);
 
     nav {
 
@@ -18,21 +18,29 @@
         @include font_Inter(base, normal, semibold);
         @include flex(space-between, center, row, 1.5rem);
         padding: 0 3rem;
+        color: var(--normal-blue-color);
 
         ul {
             margin: 0;
             padding: 0;
-            @include flex(center, center, row, 2rem);
+            @include flex(center, center, row, 4rem);
 
 
             li {
 
                 @include dim_height();
-                @include flex(center, space-between, row, 1.5rem);
+                @include flex(center, space-between, row, 2rem);
                 cursor: pointer;
 
+                .user_info {
+                    p:nth-child(2) {
+                        color: var(--hover-blue-color);
+                    }
+
+                }
+
                 .icon {
-                    @include dim_width(2.2rem);
+                    // @include dim_width(3rem);
                     @include flex();
 
                     img {
@@ -42,16 +50,24 @@
                 }
 
                 .photo {
-                    @include dim_width(4rem);
+                    @include dim_width(5rem);
+                    @include dim_height(5rem);
                     @include flex();
 
                     img {
-                        border-radius: 50%;
+                        border-radius: 100%;
                         cursor: pointer;
                         @include image();
+
                     }
                 }
+
+                .arrow {
+                    @include flex();
+
+                }
             }
+
         }
 
     }

@@ -11,7 +11,7 @@ export const Header = () => {
             <div className={scss.icon}>
               <img
                 src={
-                  "https://res.cloudinary.com/dz9smi3nc/image/upload/v1708852634/Agro/Vector_16_fuugxa.png"
+                  "https://res.cloudinary.com/dz9smi3nc/image/upload/v1709024128/Agro/Vector_19_tx3nbe.png"
                 }
                 alt="logo"
               />
@@ -23,19 +23,43 @@ export const Header = () => {
             <div className={scss.icon}>
               <img
                 src={
-                  "https://res.cloudinary.com/dz9smi3nc/image/upload/v1708851600/Agro/Vector_14_pxos5t.png"
+                  "https://res.cloudinary.com/dz9smi3nc/image/upload/v1709022759/Agro/Label_relative_bhlapm.png"
                 }
                 alt="logo"
               />
             </div>
           </li>
           <li>
+            <div className={scss.icon}>
+              <img
+                src={
+                  "https://res.cloudinary.com/dz9smi3nc/image/upload/v1709023210/Agro/Link_relative_rajpm5.png"
+                }
+                alt="logo"
+              />
+            </div>
+          </li>
+          <li>
+            <div className={scss.user_info}>
+              <p>Alejandro Degano</p>
+              <p>Ingeniero</p>
+            </div>
+
             <div className={scss.photo}>
               <img
                 src={
-                  "https://res.cloudinary.com/dz9smi3nc/image/upload/v1708851861/Agro/user_photo_pcnd7s.jpg"
+                  "https://res.cloudinary.com/dz9smi3nc/image/upload/v1709024016/Agro/image_qqxri8.png"
                 }
                 alt="logo"
+              />
+            </div>
+
+            <div className={scss.arrow}>
+              <img
+                src={
+                  "https://res.cloudinary.com/dz9smi3nc/image/upload/v1709023282/Agro/Vector_17_tgeeub.png"
+                }
+                alt="arrow"
               />
             </div>
           </li>

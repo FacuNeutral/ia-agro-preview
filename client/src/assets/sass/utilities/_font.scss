@@ -9,7 +9,6 @@
     font-family: 'Inter';
     font-size: map-get($font_size, $size);
     font-weight: $weight;
-    color: map-get($text_color, $color);
 }
 
 @mixin font($color: primary, $size : normal, $weight : semibold, $type: K2D) {

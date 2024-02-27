@@ -3,31 +3,40 @@
 @import "../../utilities/font";
 @import "../../utilities/border";
 
+
+
 .slide_bar:hover {
     // transform: translateX(-29rem);
+
 }
 
-
-.slide_bar {
+.slide_bar_container {
     position: fixed;
-    left: 0rem;
-    transition: 0.2s linear;
+    top: 0;
+    left: 0;
     @include dim_width(29rem);
     @include dim_height();
+    @include flex(space-between, center, column);
+    background-color: var(--normal-blue-color);
+}
+
+.slide_bar {
+    overflow: scroll;
+    overflow-x: hidden;
+    padding-right: 2rem;
+    @include dim_width(29rem);
+    @include dim_height(calc(100% - 6rem));
     @include flex(flex-start, center, column);
     @include font_Inter(base, normal, semibold);
-    color: var(--base-text-color);
-    background-color: var(--base-color);
-    border: 1px solid var(--secondary-color);
-    border-top: 0;
+
+    color: var(--light-blue-color);
 
     .top {
         @include dim_width();
-        @include dim_height(6rem);
+        @include dim_height(8rem);
         @include flex($gap :1rem);
         @include font_Inter(base, medium, semibold);
-        background-color: var(--base-color);
-        border-bottom: 1px solid var(--secondary-color);
+        // border-bottom: 1px solid var(--secondary-color);
 
         .logo {
             @include dim_width(4rem);
@@ -44,7 +53,6 @@
         @include dim_width();
         @include dim_height(12rem);
         @include flex($gap :3rem);
-        border-bottom: 1px solid var(--secondary-color);
 
         .photo {
             @include dim_width(6rem);
@@ -68,54 +76,89 @@
 
         }
     }
+
+    .title_slide {
+        @include dim_width();
+        @include flex(flex-start, center);
+        padding-left: 5.2rem;
+        padding-top: 3rem;
+        padding-bottom: 2rem;
+        color: var(--off-light-blue-color);
+    }
 }
 
+
 .slide_bar nav {
-
     @include dim_width();
-
     @include font_Inter(base, normal, semibold);
     @include flex(flex-start, center, column);
+    padding-left: 3rem;
 
     ul {
         @include dim_width();
-        padding: 3rem;
-        padding-bottom: 0;
-        padding-top: 2rem;
-        @include flex(center, flex-start, column, 1.5rem);
+        @include flex(center, flex-start, column);
+        padding: 0.5rem 0;
+        @include dim_width();
+        margin: 0;
 
         .title {
-            background-color: var(--secondary-color);
+            background-color: var(--hover-blue-color);
             padding: 1rem 2rem;
             @include dim_width();
             @include flex(space-between, center, row, 2rem);
             @include font_Inter(base, normal, bold);
             cursor: pointer;
+
+            .arrow {
+                transition: transform 0.1s linear;
+                transform: rotate(180deg);
+            }
+
+            .off_arrow {
+                transition: transform 0.1s linear;
+                transform: rotate(0);
+            }
+        }
+
+        .li_active {
+            color: var(--light-blue-color) !important;
         }
 
         li {
+            padding: 0;
+            padding: 1rem 0;
             padding-left: 2rem;
             @include flex();
-            color: var(--off-text-color);
+            color: var(--off-light-blue-color);
             cursor: pointer;
 
 
-        }
-
-        li:nth-child(2) {
-            color: var(--base-text-color);
         }
     }
 
 }
 
-.slide_bar .bottom {
-    position: absolute;
-    bottom: 0;
-    @include dim_width();
-    @include dim_height(5rem);
+.slide_bar .helper_alert {
+    @include dim_width(18rem);
+    @include dim_height(22rem);
+    @include flex(flex-start, center, column, 1rem);
+    padding: 2rem;
+    margin: 5rem 0;
+    border-radius: 1.3rem;
+    background-color: var(--strong-blue-color);
+    cursor: pointer;
+
+    p {
+        font-size: 1rem;
+    }
+}
+
+.bottom {
+    @include dim_width(29rem);
+    @include dim_height(6rem);
     @include flex(space-evenly);
-    background-color: var(--secondary-color);
+    z-index: 233;
+    background-color: var(--strong-blue-color);
 
     .icon {
         @include dim_height();

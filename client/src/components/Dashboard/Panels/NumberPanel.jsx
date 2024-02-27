@@ -4,7 +4,7 @@ import scss from "../../../assets/sass/components/panels/panels.module.scss";
 export const NumberPanel = ({
   value = 23.13,
   percentValueUp = 2.5,
-  metric = "m/s",
+  metric = "",
   icon = "https://res.cloudinary.com/dz9smi3nc/image/upload/v1708856313/Agro/Panel/icons8-viento-64_ialhcq.png",
   name = "Calidad del Aire",
 }) => {

@@ -29,46 +29,52 @@ export const SlideMenu = () => {
       ],
     },
     {
+      titleId: "dispositivos",
+      title: "Dispositivos",
+      subMenus: [{ id: "disp_info", name: "Información" }],
+    },
+    {
       titleId: "predicciones",
       title: "Predicciones",
-      subMenus: [],
+      subMenus: [{ id: "pred_info", name: "Información" }],
     },
     {
       titleId: "alertas",
       title: "Alertas",
-      subMenus: [],
+      subMenus: [{ id: "alert_info", name: "Información" }],
     },
     {
       titleId: "mis_reportes",
       title: "Mis Reportes",
       subMenus: [
-        { id: "dashboard_personalizable", name: "Dashboard Personalizable" },
-        { id: "consumo_de_alimentos", name: "Consumo de Alimentos" },
-        { id: "salud_animal", name: "Registro de Salud Animal" },
+        { id: "crecimiento_diario", name: "Crecimiento Diario" },
+        { id: "salud_animal", name: "Salud Animal" },
         {
-          id: "consumo_de_alimentos",
+          id: "346",
+          name: "Consumo de Alimentos",
+        },
+        { id: "234234", name: "Peso y Tamaño" },
+        { id: "432", name: "Costos de Producción" },
+        { id: "23", name: "Informe de Reproducción" },
+        {
+          id: "241",
           name: "Eficiencia de Conversión Alimenticia",
         },
-        { id: "consumo_de_alimentos", name: "Monitoreo de Peso y Tamaño" },
-        {
-          id: "consumo_de_alimentos",
-          name: "Costos de Producción",
-        },
-        { id: "consumo_de_alimentos", name: "Informe de Reproducción" },
       ],
     },
   ];
 
   return (
-    <aside className={scss.slide_bar}>
-      <div className={scss.top}>
-        <div className={scss.logo}>
-          <img src={logo} alt="logo" />
+    <div className={scss.slide_bar_container}>
+      <aside className={scss.slide_bar}>
+        <div className={scss.top}>
+          <div className={scss.logo}>
+            <img src={logo} alt="logo" />
+          </div>
+          <p>GLOVAL GROUP</p>
         </div>
-        <p>GLOVAL GROUP</p>
-      </div>
 
-      <div className={scss.user_info}>
+        {/* <div className={scss.user_info}>
         <div className={scss.photo}>
           <img
             src={
@@ -81,32 +87,40 @@ export const SlideMenu = () => {
           <p>Bienvenido</p>
           <p>Vanessa Doe</p>
         </div>
-      </div>
+      </div> */}
+        <div className={scss.title_slide}>MENU</div>
+        <nav>
+          {slacksList.map((slack) => (
+            <SubMenu
+              key={slack.titleId}
+              scss={scss}
+              switchMenu={switchMenu}
+              slack={slack}
+            />
+          ))}
+        </nav>
 
-      <nav>
-        {slacksList.map((slack) => (
-          <SubMenu
-            key={slack.titleId}
-            scss={scss}
-            switchMenu={switchMenu}
-            slack={slack}
-          />
-        ))}
-      </nav>
-
+        <div
+          className={scss.helper_alert}
+          onClick={() => {
+            window.location.href = `mailto:alejandrodegano@agro.com`;
+          }}
+        >
+          <p>¿Necesitás ayuda?</p>
+          <p>Hacé click en la imagen</p>
+          <div className={scss.img_wrap}>
+            <img
+              src="https://res.cloudinary.com/dz9smi3nc/image/upload/v1709013610/Agro/Frame_1_epps0a.png"
+              alt="image"
+            />
+          </div>
+        </div>
+      </aside>
       <div className={scss.bottom}>
         <div className={scss.icon}>
           <img
             src={
-              "https://res.cloudinary.com/dz9smi3nc/image/upload/v1708851127/Agro/Vector_13_jgsimy.png"
-            }
-            alt="logo"
-          />
-        </div>
-        <div className={scss.icon}>
-          <img
-            src={
-              "https://res.cloudinary.com/dz9smi3nc/image/upload/v1708851124/Agro/Vector_12_tgvc8j.png"
+              "https://res.cloudinary.com/dz9smi3nc/image/upload/v1709013352/Agro/Vector_lj14ke.png"
             }
             alt="logo"
           />
@@ -119,7 +133,15 @@ export const SlideMenu = () => {
             alt="logo"
           />
         </div>
+        <div className={scss.icon}>
+          <img
+            src={
+              "https://res.cloudinary.com/dz9smi3nc/image/upload/v1708851124/Agro/Vector_12_tgvc8j.png"
+            }
+            alt="logo"
+          />
+        </div>
       </div>
-    </aside>
+    </div>
   );
 };

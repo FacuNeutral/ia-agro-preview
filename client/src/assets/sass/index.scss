@@ -4,6 +4,7 @@
 
 
 :root {
+
     --base-text-color: #F2F2F2;
     --base-color: #F2F2F2;
     --base-color: #050626;
@@ -11,6 +12,15 @@
     --off-text-color: #9d9d9d;
     --primary-color: #012443;
     --secondary-color: #027373;
+
+
+    --white-color: #F2F2F2;
+    --hover-blue-color: #333A48;
+    --normal-blue-color: #1c2434;
+    --strong-blue-color: #01192E;
+    --light-blue-color: #E2E8F0;
+    --off-light-blue-color: #8A99AF;
+
 }
 
 
@@ -34,15 +44,14 @@ body {
     @include dim_height();
     @include dim_width();
     @include font_Inter(base, normal, semibold);
-    background-color: var(--primary-color);
+    background-color: var(--light-blue-color);
 }
 
 #root {
     position: relative;
     @include dim_height();
     @include dim_width();
-    @include flex(flex-end);
-    // background-color: #115b32;
+    @include flex(flex-end,flex-start);
     // overflow-y: scroll;
 }
 
@@ -58,25 +67,20 @@ body {
 
 .main_container {
     @include dim_width(calc(100% - 29rem));
-
     // @include dim_width();
 
-    @include dim_height(calc(100% - 6rem));
     @include flex();
-    background-color: var(--primary-color);
     // background-color: rgb(70, 70, 70);
     // padding: 6rem 4rem;
     padding-bottom: 0;
     transition: 0.2s linear;
 
     main {
-        @include dim_width(100%, 144rem);
-        @include dim_height();
-        @include flex(flex-start, flex-start, row, 4rem, wrap);
+        @include dim_width(100%, 155rem);
+        @include flex(center, flex-start, row, 2rem, wrap);
         align-content: flex-start;
-        padding: 6rem 4rem;
-        background-color: var(--primary-color);
-
+        padding: 4rem 4rem;
+        margin-top: 8rem;
         .top_nav {
             @include dim_width();
             @include flex(flex-start, center, row);
@@ -100,15 +104,15 @@ body {
 
 ::-webkit-scrollbar-track {
     // -webkit-box-shadow: inset 0 0 6px rgba(196, 196, 196, 0.813);
-    background-color: var(--base-color);
+    background-color: var(--normal-blue-color);
 }
 
 ::-webkit-scrollbar-thumb {
     /* -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.5); */
     /* background-color: #6153cc; */
     /* background: linear-gradient(0deg, #5c07ff 0%, #8f2aff 100%); */
-    background-color: var(--base-color);
-    border: 1px solid var(--secondary-color);
+    background-color: var(--strong-blue-color);
+    // border: 1px solid var(--secondary-color);
 
 }
 

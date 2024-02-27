@@ -4,8 +4,8 @@ import { useRedux } from "../context/useRedux";
 
 export const homeReducer = {
   menu: {
-    stack: "infrastructure",
-    sub_menu: "climatización",
+    stack: "",
+    sub_menu: "",
   },
   user: {
     name: "Facu",

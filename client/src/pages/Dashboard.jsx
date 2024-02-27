@@ -8,6 +8,8 @@ import { Abastecimiento } from "../components/Dashboard/Infrastructure/Abastecim
 import { Movimiento } from "../components/Dashboard/Infrastructure/Movimiento";
 import { GestiónDeResiduos } from "../components/Dashboard/Infrastructure/GestiónDeResiduos";
 import { Home } from "../components/Dashboard/Home";
+import { Alertas } from "../components/Dashboard/Alertas/Alertas";
+import { Dispositivos } from "../components/Dashboard/Dispositivos/Dispositivos";
 
 export const Dashboard = () => {
   const {
@@ -31,11 +33,11 @@ export const Dashboard = () => {
       case "abastecimiento":
         return <Abastecimiento />;
 
-      case "movimiento":
-        return <Movimiento />;
+      case "disp_info":
+        return <Dispositivos />;
 
-      case "gestión_de_residuos":
-        return <GestiónDeResiduos />;
+      case "alert_info":
+        return <Alertas />;
 
       default:
         return <Home />;
