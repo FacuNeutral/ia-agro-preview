@@ -1,0 +1,129 @@
+@import "../../base";
+@import "../../utilities/gradient";
+@import "../../utilities/font";
+@import "../../utilities/border";
+
+.slide_bar:hover {
+    // transform: translateX(-29rem);
+}
+
+
+.slide_bar {
+    position: fixed;
+    left: 0rem;
+    transition: 0.2s linear;
+    @include dim_width(29rem);
+    @include dim_height();
+    @include flex(flex-start, center, column);
+    @include font_Inter(base, normal, semibold);
+    color: var(--base-text-color);
+    background-color: var(--base-color);
+    border: 1px solid var(--secondary-color);
+    border-top: 0;
+
+    .top {
+        @include dim_width();
+        @include dim_height(6rem);
+        @include flex($gap :1rem);
+        @include font_Inter(base, medium, semibold);
+        background-color: var(--base-color);
+        border-bottom: 1px solid var(--secondary-color);
+
+        .logo {
+            @include dim_width(4rem);
+            @include dim_height();
+            @include flex();
+
+            img {
+                @include image();
+            }
+        }
+    }
+
+    .user_info {
+        @include dim_width();
+        @include dim_height(12rem);
+        @include flex($gap :3rem);
+        border-bottom: 1px solid var(--secondary-color);
+
+        .photo {
+            @include dim_width(6rem);
+            @include dim_height();
+            @include flex();
+            overflow: hidden;
+
+            img {
+                border-radius: 50%;
+                @include image();
+            }
+        }
+
+        .info {
+            @include flex(center, flex-start, column, 0.5rem);
+
+
+            p:nth-child(2) {
+                @include font_Inter(base, medium, semibold);
+            }
+
+        }
+    }
+}
+
+.slide_bar nav {
+
+    @include dim_width();
+
+    @include font_Inter(base, normal, semibold);
+    @include flex(flex-start, center, column);
+
+    ul {
+        @include dim_width();
+        padding: 3rem;
+        padding-bottom: 0;
+        padding-top: 2rem;
+        @include flex(center, flex-start, column, 1.5rem);
+
+        .title {
+            background-color: var(--secondary-color);
+            padding: 1rem 2rem;
+            @include dim_width();
+            @include flex(space-between, center, row, 2rem);
+            @include font_Inter(base, normal, bold);
+            cursor: pointer;
+        }
+
+        li {
+            padding-left: 2rem;
+            @include flex();
+            color: var(--off-text-color);
+            cursor: pointer;
+
+
+        }
+
+        li:nth-child(2) {
+            color: var(--base-text-color);
+        }
+    }
+
+}
+
+.slide_bar .bottom {
+    position: absolute;
+    bottom: 0;
+    @include dim_width();
+    @include dim_height(5rem);
+    @include flex(space-evenly);
+    background-color: var(--secondary-color);
+
+    .icon {
+        @include dim_height();
+        @include flex();
+
+        img {
+            cursor: pointer;
+            @include image();
+        }
+    }
+}

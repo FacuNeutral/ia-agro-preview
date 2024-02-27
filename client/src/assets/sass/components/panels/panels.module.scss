@@ -1,0 +1,66 @@
+@import "../../base";
+@import "../../utilities/gradient";
+@import "../../utilities/font";
+@import "../../utilities/border";
+
+.number_panel {
+    @include dim_width(30rem);
+    @include dim_height(18rem);
+    @include flex();
+    padding: 2rem;
+    border-radius: 4px;
+    background-color: var(--base-color);
+    border: 1px solid var(--secondary-color);
+    @include font_Inter(base, normal, semibold);
+
+    .info {
+        position: relative;
+        flex-basis: 70%;
+        @include dim_height();
+        @include flex(space-between, flex-start, column, 1rem);
+        // background-color: rgb(43, 75, 75);
+
+        .value {
+            @include font_Inter(base, large, semibold);
+
+            span {
+                @include font_Inter(base, small, semibold);
+            }
+        }
+
+        .name {
+            position: absolute;
+            top: 6rem;
+        }
+
+        .indicator {
+            @include dim_width();
+            @include flex(flex-start, center, row, 1rem);
+
+            .percent {
+                background-color: rgb(75, 145, 75);
+                border-radius: 1rem;
+                padding: .5rem .8rem;
+            }
+
+            .when {
+                @include flex(flex-end, center, row, 1rem);
+                @include font_Inter(base, small, semibold);
+            }
+        }
+    }
+
+    .icon {
+        flex-basis: 30%;
+        @include dim_height();
+        @include dim_width();
+        @include flex();
+
+        img {
+            max-width: 5rem;
+            object-fit: fill;
+        }
+
+        // background-color: rgb(61, 61, 61);
+    }
+}

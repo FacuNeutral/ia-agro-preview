@@ -1,0 +1,61 @@
+@import "../../base";
+@import "../../utilities/gradient";
+@import "../../utilities/font";
+@import "../../utilities/border";
+
+.header {
+    position: absolute;
+    top: 0;
+    z-index: 20;
+    @include dim_width(calc(100% - 29rem));
+    @include dim_height(6rem);
+    background-color: var(--secondary-color);
+
+    nav {
+
+        @include dim_width();
+        @include dim_height();
+        @include font_Inter(base, normal, semibold);
+        @include flex(space-between, center, row, 1.5rem);
+        padding: 0 3rem;
+
+        ul {
+            margin: 0;
+            padding: 0;
+            @include flex(center, center, row, 2rem);
+
+
+            li {
+
+                @include dim_height();
+                @include flex(center, space-between, row, 1.5rem);
+                cursor: pointer;
+
+                .icon {
+                    @include dim_width(2.2rem);
+                    @include flex();
+
+                    img {
+                        cursor: pointer;
+                        @include image();
+                    }
+                }
+
+                .photo {
+                    @include dim_width(4rem);
+                    @include flex();
+
+                    img {
+                        border-radius: 50%;
+                        cursor: pointer;
+                        @include image();
+                    }
+                }
+            }
+        }
+
+    }
+
+
+
+}
