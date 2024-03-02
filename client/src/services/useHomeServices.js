@@ -1,6 +1,6 @@
 import React from "react";
 import axios from "axios";
-import { useRedux } from "../context/useRedux";
+import { useRedux } from "../redux/reducer/useRedux";
 
 export const homeReducer = {
   menu: {
@@ -8,15 +8,18 @@ export const homeReducer = {
     sub_menu: "",
   },
   user: {
-    name: "Facu",
+    name: "",
+    password: "",
   },
 };
 
 export const useHomeServices = () => {
-  const services = { ...useRedux() };
+  const services = { ...useRedux("home") };
   const { home, setHome } = services;
 
   // Add your services (or redux actions)...
+
+  services.switchMenu = (stack, sub_menu) => {};
 
   services.switchMenu = (stack, sub_menu) => {
     setHome({ menu: { stack, sub_menu } }, "SWITCH_MENU");

@@ -123,9 +123,7 @@ export const Climatización = () => {
             />
           </div>
         </div>
-        <div className={scss.alert_content_panel}
-    
-        >
+        <div className={scss.alert_content_panel}>
           <div className={scss.icon}>
             <img
               src={

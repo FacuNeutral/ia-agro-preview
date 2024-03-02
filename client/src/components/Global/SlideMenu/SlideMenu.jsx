@@ -10,7 +10,7 @@ export const SlideMenu = () => {
 
   const slacksList = [
     {
-      titleId: "infraestructura",
+      id: "infraestructura",
       title: "Infraestructura",
       subMenus: [
         { id: "climatización", name: "Climatización" },
@@ -20,7 +20,7 @@ export const SlideMenu = () => {
       ],
     },
     {
-      titleId: "productividad",
+      id: "productividad",
       title: "Productividad",
       subMenus: [
         { id: "alimentación", name: "Alimentación" },
@@ -29,22 +29,22 @@ export const SlideMenu = () => {
       ],
     },
     {
-      titleId: "dispositivos",
+      id: "dispositivos",
       title: "Dispositivos",
-      subMenus: [{ id: "disp_info", name: "Información" }],
+      subMenus: [{ id: "devices", name: "Información" }],
     },
     {
-      titleId: "predicciones",
+      id: "predicciones",
       title: "Predicciones",
       subMenus: [{ id: "pred_info", name: "Información" }],
     },
     {
-      titleId: "alertas",
+      id: "alertas",
       title: "Alertas",
-      subMenus: [{ id: "alert_info", name: "Información" }],
+      subMenus: [{ id: "alerts", name: "Información" }],
     },
     {
-      titleId: "mis_reportes",
+      id: "mis_reportes",
       title: "Mis Reportes",
       subMenus: [
         { id: "crecimiento_diario", name: "Crecimiento Diario" },
@@ -92,7 +92,7 @@ export const SlideMenu = () => {
         <nav>
           {slacksList.map((slack) => (
             <SubMenu
-              key={slack.titleId}
+              key={slack.id}
               scss={scss}
               switchMenu={switchMenu}
               slack={slack}

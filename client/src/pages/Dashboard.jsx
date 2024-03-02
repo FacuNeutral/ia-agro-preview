@@ -1,15 +1,13 @@
-import React, { useEffect, useRef, useState } from "react";
-import scss from "../assets/sass/pages/game_tops.module.scss";
-import { NumberPanel } from "../components/Dashboard/Panels/NumberPanel";
-import { useHomeServices } from "../services/useHomeServices";
-import { Infrastructure } from "../components/Dashboard/Infrastructure/Infrastructure";
-import { Climatización } from "../components/Dashboard/Infrastructure/Climatización";
-import { Abastecimiento } from "../components/Dashboard/Infrastructure/Abastecimiento";
-import { Movimiento } from "../components/Dashboard/Infrastructure/Movimiento";
-import { GestiónDeResiduos } from "../components/Dashboard/Infrastructure/GestiónDeResiduos";
-import { Home } from "../components/Dashboard/Home";
+import { Home } from "../components/Dashboard/Home/Home";
 import { Alertas } from "../components/Dashboard/Alertas/Alertas";
 import { Dispositivos } from "../components/Dashboard/Dispositivos/Dispositivos";
+import {
+  Climatización,
+  Abastecimiento,
+  GestiónDeResiduos,
+  Movimiento,
+} from "../components/Dashboard/Infrastructura/_index";
+import { useHomeServices } from "../services/useHomeServices";
 
 export const Dashboard = () => {
   const {
@@ -33,10 +31,10 @@ export const Dashboard = () => {
       case "abastecimiento":
         return <Abastecimiento />;
 
-      case "disp_info":
+      case "devices":
         return <Dispositivos />;
 
-      case "alert_info":
+      case "alerts":
         return <Alertas />;
 
       default:
