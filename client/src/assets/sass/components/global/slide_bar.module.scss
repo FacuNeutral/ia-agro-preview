@@ -33,9 +33,10 @@
 
     .top {
         @include dim_width();
-        @include dim_height(8rem);
+        // @include dim_height(8rem);
         @include flex($gap :1rem);
         @include font_Inter(base, medium, semibold);
+        padding: 2.13rem 0;
         // border-bottom: 1px solid var(--secondary-color);
 
         .logo {
@@ -46,34 +47,6 @@
             img {
                 @include image();
             }
-        }
-    }
-
-    .user_info {
-        @include dim_width();
-        @include dim_height(12rem);
-        @include flex($gap :3rem);
-
-        .photo {
-            @include dim_width(6rem);
-            @include dim_height();
-            @include flex();
-            overflow: hidden;
-
-            img {
-                border-radius: 50%;
-                @include image();
-            }
-        }
-
-        .info {
-            @include flex(center, flex-start, column, 0.5rem);
-
-
-            p:nth-child(2) {
-                @include font_Inter(base, medium, semibold);
-            }
-
         }
     }
 
@@ -102,33 +75,66 @@
         margin: 0;
 
         .title {
-            background-color: var(--hover-blue-color);
+
             padding: 1rem 2rem;
             @include dim_width();
-            @include flex(space-between, center, row, 2rem);
-            @include font_Inter(base, normal, bold);
+            @include flex(space-between, center, row);
+            @include font_Inter(base, normal, semibold);
             cursor: pointer;
+            transition: linear 0.2s;
+            transition-property: background-color;
+
+            &._active {
+                background-color: var(--hover-blue-color);
+            }
+
+            &:hover {
+                background-color: var(--hover-blue-color);
+            }
+
+            .wrap {
+                @include flex($gap: 1.3rem);
+
+                .icon {
+                    @include dim_width(1.8rem);
+                    @include flex();
+
+                    img {
+                        width: 100%;
+                    }
+                }
+            }
 
             .arrow {
+                margin-left: 1.8rem;
                 transition: transform 0.1s linear;
                 transform: rotate(180deg);
+
+                &._rotate {
+                    transform: rotate(0);
+                }
             }
 
-            .off_arrow {
-                transition: transform 0.1s linear;
-                transform: rotate(0);
-            }
         }
 
         .li_active {
             color: var(--light-blue-color) !important;
         }
 
+        .sub_menu_container {
+            overflow: hidden;
+            transition: linear .2s;
+
+            .wrap {
+                @include flex(center, flex-start, column);
+            }
+        }
+
         li {
             padding: 0;
             padding: 1rem 0;
-            padding-left: 2rem;
-            @include flex();
+            padding-left: 5rem;
+            @include flex($gap: 1rem);
             color: var(--off-light-blue-color);
             cursor: pointer;
 

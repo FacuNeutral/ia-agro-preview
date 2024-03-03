@@ -2,6 +2,30 @@
 @import "./utilities/font";
 @import "./utilities/gradient";
 
+.testing {
+    color: #e7e7e7;
+    @include dim_height();
+    @include dim_width();
+    @include flex($direction: column);
+
+    .container {
+        @include dim_width(20rem);
+        overflow: hidden;
+        transition: linear 2s;
+        padding: 0;
+        background-color: #012443;
+
+        .wrap {
+
+            .item {
+
+                padding: 1rem 0;
+                @include flex();
+                background-color: #027373;
+            }
+        }
+    }
+}
 
 :root {
 
@@ -51,7 +75,7 @@ body {
     position: relative;
     @include dim_height();
     @include dim_width();
-    @include flex(flex-end,flex-start);
+    @include flex(flex-end, flex-start);
     // overflow-y: scroll;
 }
 
@@ -81,6 +105,7 @@ body {
         align-content: flex-start;
         padding: 4rem 4rem;
         margin-top: 8rem;
+
         .top_nav {
             @include dim_width();
             @include flex(flex-start, center, row);
