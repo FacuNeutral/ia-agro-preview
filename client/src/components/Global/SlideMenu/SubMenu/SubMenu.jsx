@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useCallback, useRef, useState } from "react";
 import { useHomeServices } from "../../../../services/useHomeServices";
 import { useStyleManager } from "../../../../hooks/useStyleManager";
 import { MenuTitle } from "./MenuTitle";
@@ -10,9 +10,7 @@ export const SubMenu = ({ scss, switchMenu, slack }) => {
 
   const { home: { menu: { stack, sub_menu } } } = useHomeServices();
   const { setActiveStyle, getSizeOfElement } = useStyleManager();
-
-  const subMenuRef = useRef(null);
-  const heightSubMenu = getSizeOfElement(subMenuRef).height;
+  const { refCallback, elementSize } = getSizeOfElement();
 
   return (
     <ul>
@@ -29,10 +27,11 @@ export const SubMenu = ({ scss, switchMenu, slack }) => {
       <div
         className={scss.sub_menu_container}
         style={{
-          height: stack === slack.id ? heightSubMenu : 0,
+          height: stack === slack.id ? elementSize.height : 0,
         }}
       >
-        <div className={scss.wrap} ref={subMenuRef}>
+        <div className={scss.wrap} ref={(node) => refCallback(node)}>
+
           {slack.subMenus.map((subMenu) => (
             <Item
               key={subMenu.id}

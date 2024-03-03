@@ -1,21 +1,21 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 export const useStyleManager = () => {
   const compiler = {};
 
-  compiler.getSizeOfElement = (elementRef) => {
-    useEffect(() => {
-      if (elementRef.current) {
-        const result = { width: 0, height: 0 };
-        result.width = elementRef.current.getBoundingClientRect().width;
-        result.height = elementRef.current.getBoundingClientRect().height;
-        setElementSize(result);
-      }
-    }, [elementRef.current]);
+  compiler.getSizeOfElement = () => {
+    const [height, setHeight] = useState(0);
+    const [width, setWidth] = useState(0);
+    const elementSize = { height, width };
 
-    const [elementSize, setElementSize] = useState({ width: 0, height: 0 });
+    const refCallback = useCallback((node) => {
+      if (!node) return
+      setHeight(node.offsetHeight);
+      setWidth(node.offsetWidth);
+    }, [])
 
-    return elementSize;
+
+    return { refCallback, elementSize };
   };
 
   compiler.setActiveStyle = (condition = true, primaryClass, secondClass) => {

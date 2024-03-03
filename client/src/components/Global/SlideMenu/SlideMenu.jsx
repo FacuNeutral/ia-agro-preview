@@ -104,8 +104,9 @@ export const SlideMenu = () => {
 
         <HelpAlert scss={scss} />
 
-
       </aside>
+
+      
       <div className={scss.bottom}>
         <div className={scss.icon}>
           <img
