@@ -43,29 +43,29 @@
 <a id="gallery"></a>
 ## Prototype gallery · Galería del prototipo
 
-Five panels from the public Month 2 prototype, shown with simulated data.
+Five full-screen views of the public Month 2 prototype with simulated data.
 
-Cinco paneles del prototipo público del segundo mes con datos simulados.
+Cinco vistas completas del prototipo público del segundo mes con datos simulados.
 
-**Air quality · Calidad del aire**
+**Air quality, temperature and lighting · Calidad del aire, temperatura e iluminación**
 
-![Air quality / Calidad del aire](docs/preview/air-quality.png)
+[![Air quality, temperature and lighting / Calidad del aire, temperatura e iluminación](docs/preview/climate.png)](docs/preview/climate.png)
 
-**Temperature and light sensors · Temperatura y sensores de luz**
+**Chicken weights, house temperature and feed storage · Pesajes, temperatura del galpón y almacenamiento de alimento**
 
-![Temperature and light sensors / Temperatura y sensores de luz](docs/preview/temperature-light.png)
+[![Chicken weights, house temperature and feed storage / Pesajes, temperatura del galpón y almacenamiento de alimento](docs/preview/supply.png)](docs/preview/supply.png)
 
-**Chicken weights and poultry house temperature · Pesajes de pollos y temperatura del galpón**
+**Monitoring devices · Dispositivos de monitoreo**
 
-![Chicken weights and poultry house temperature / Pesajes de pollos y temperatura del galpón](docs/preview/weight-temperature.png)
-
-**Feed storage by silo · Alimento almacenado por silo**
-
-![Feed storage by silo / Alimento almacenado por silo](docs/preview/feed-storage.png)
+[![Monitoring devices / Dispositivos de monitoreo](docs/preview/devices.png)](docs/preview/devices.png)
 
 **Alert status · Estado de las alertas**
 
-![Alert status / Estado de las alertas](docs/preview/alerts.png)
+[![Alert status / Estado de las alertas](docs/preview/alerts.png)](docs/preview/alerts.png)
+
+**Home screen and navigation · Pantalla de inicio y navegación**
+
+[![Home screen and navigation / Pantalla de inicio y navegación](docs/preview/dashboard.png)](docs/preview/dashboard.png)
 
 ---
 
