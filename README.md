@@ -2,13 +2,7 @@
 
 ### Private project timeline · 8 months
 
-| Period | Milestone |
-| --- | --- |
-| **Weeks 1–2** | Studied the client's business and drafted the initial designs. |
-| ![Month 2](https://img.shields.io/badge/Month%202-5EEAD4?style=flat-square) | Built the prototype and finalized the core product concept. **Only this prototype is shown here.** |
-| **Month 6** | Completed development. The full product was ready for production. |
-| **Months 6–8** | Maintained the product and updated it for **2 clients**. |
-| **Month 8** | Reached **20 paying clients** two months after the product was ready for production. |
+![Weeks 1–2: business discovery and design. Month 2: the only prototype shown here. Month 6: production ready. Months 6–8: maintenance and updates for 2 clients. Month 8: 20 paying clients.](docs/iagro-timeline.svg)
 
 **Poultry Farm Monitoring Dashboard · AgTech · Proof of Concept**
 
