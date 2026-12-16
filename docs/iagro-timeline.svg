@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="284" viewBox="0 0 900 284" role="img" aria-labelledby="title desc">
+  <title id="title">Private project timeline · 8 months</title>
+  <desc id="desc">Only the Month 2 prototype is shown in this repository.</desc>
+  <rect width="900" height="284" rx="8" fill="#161b22"/>
+  <rect y="84" width="900" height="68" fill="#5EEAD4"/>
+  <path d="M0 40H900 M0 196H900 M0 240H900 M150 0V284" stroke="#8293a5" stroke-opacity=".4"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#f0f6fc">
+    <g font-weight="bold">
+      <text x="18" y="26">Period</text>
+      <text x="170" y="26">Milestone</text>
+      <text x="18" y="68">Weeks 1–2</text>
+      <text x="18" y="180">Month 6</text>
+      <text x="18" y="224">Months 6–8</text>
+      <text x="18" y="268">Month 8</text>
+    </g>
+    <text x="170" y="68">Studied the client's business and drafted the initial designs.</text>
+    <g fill="#042f2e">
+      <text x="18" y="124" font-weight="bold">Month 2</text>
+      <text x="170" y="112">Built the prototype and finalized the core product concept.</text>
+      <text x="170" y="136" font-weight="bold">Only this prototype is shown here.</text>
+    </g>
+    <text x="170" y="180">Completed development. The full product was ready for production.</text>
+    <text x="170" y="224">Maintained the product and updated it for <tspan font-weight="bold">2 clients</tspan>.</text>
+    <text x="170" y="268">Reached <tspan font-weight="bold">20 paying clients</tspan> two months after the product was ready for production.</text>
+  </g>
+</svg>
