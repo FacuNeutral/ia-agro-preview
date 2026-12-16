@@ -12,7 +12,7 @@
 ![Sass](https://img.shields.io/badge/Sass-CC6699?style=flat-square&logo=sass&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-Legacy-orange?style=flat-square)
 
-[🇺🇸 English](#-english) | [🇪🇸 Español](#-español)
+[🇺🇸 English](#-english) | [🇪🇸 Español](#-español) | [Gallery · Galería](#gallery)
 
 ---
 
@@ -37,6 +37,35 @@
 > La implementación completa, la lógica de negocio, la infraestructura y el resto de las funcionalidades permanecen bajo carácter privado. El material disponible aquí tiene como finalidad mostrar un prototipo inicial desarrollado originalmente para la presentación a un cliente.
 >
 > El contenido de este repositorio no refleja el alcance, la complejidad ni el resultado final del proyecto original.
+
+---
+
+<a id="gallery"></a>
+## Prototype gallery · Galería del prototipo
+
+Five panels from the public Month 2 prototype, shown with simulated data.
+
+Cinco paneles del prototipo público del segundo mes con datos simulados.
+
+**Air quality · Calidad del aire**
+
+![Air quality / Calidad del aire](docs/preview/air-quality.png)
+
+**Temperature and light sensors · Temperatura y sensores de luz**
+
+![Temperature and light sensors / Temperatura y sensores de luz](docs/preview/temperature-light.png)
+
+**Chicken weights and poultry house temperature · Pesajes de pollos y temperatura del galpón**
+
+![Chicken weights and poultry house temperature / Pesajes de pollos y temperatura del galpón](docs/preview/weight-temperature.png)
+
+**Feed storage by silo · Alimento almacenado por silo**
+
+![Feed storage by silo / Alimento almacenado por silo](docs/preview/feed-storage.png)
+
+**Alert status · Estado de las alertas**
+
+![Alert status / Estado de las alertas](docs/preview/alerts.png)
 
 ---
 
