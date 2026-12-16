@@ -40,7 +40,9 @@
 
 ### 📖 Overview
 
-**iAgro** is a web application prototype focused on the digitalization and monitoring of poultry farms, developed as a proof of concept (PoC) for a client presentation.
+This is the **first iAgro prototype delivered to the client**. The privately managed project took **8 months** to develop. This public preview shows only the initial stage of that work.
+
+The prototype served as a proof of concept (PoC) for a web application designed to digitize poultry farm operations and monitor conditions on the farm.
 
 The project explores the integration of IoT (Internet of Things) technologies with centralized management interfaces, demonstrating how sensor and device data could support the monitoring of environmental conditions, infrastructure, and poultry farm productivity.
 
@@ -118,7 +120,9 @@ These modules are part of the platform's conceptual design and have varying leve
 
 ### 📖 Descripción
 
-**iAgro** es un prototipo de aplicación web orientado a la digitalización y el monitoreo de establecimientos avícolas, desarrollado como una prueba de concepto (PoC) para la presentación de una propuesta tecnológica a un cliente.
+Este es el **primer prototipo de iAgro que se entregó al cliente**. El proyecto es de gestión privada y su desarrollo duró **8 meses**. Esta vista previa pública muestra únicamente la etapa inicial de ese trabajo.
+
+El prototipo se presentó como prueba de concepto (PoC) de una aplicación web para digitalizar la gestión de establecimientos avícolas y monitorear sus condiciones ambientales.
 
 El proyecto explora la integración de tecnologías IoT (Internet de las Cosas) con interfaces de gestión centralizadas, permitiendo visualizar cómo los datos provenientes de sensores y dispositivos podrían contribuir a la supervisión de las condiciones ambientales, la infraestructura y la productividad de una granja avícola.
 
