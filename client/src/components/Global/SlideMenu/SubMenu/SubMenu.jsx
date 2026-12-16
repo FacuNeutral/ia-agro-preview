@@ -4,16 +4,22 @@ import { useStyleManager } from "../../../../hooks/useStyleManager";
 import { MenuTitle } from "./MenuTitle";
 import { Item } from "./Item";
 
-
-
 export const SubMenu = ({ scss, switchMenu, slack }) => {
-
-  const { home: { menu: { stack, sub_menu } } } = useHomeServices();
+  const {
+    home: {
+      menu: { stack, sub_menu },
+    },
+  } = useHomeServices();
   const { setActiveStyle, getSizeOfElement } = useStyleManager();
   const { refCallback, elementSize } = getSizeOfElement();
 
   return (
-    <ul>
+    <ul
+      onClick={() => {
+        if (slack.subMenus.length <= 1)
+          switchMenu(slack.id, slack.subMenus[0].id);
+      }}
+    >
       {/* MENU TITLE */}
       <MenuTitle
         scss={scss}
@@ -31,17 +37,17 @@ export const SubMenu = ({ scss, switchMenu, slack }) => {
         }}
       >
         <div className={scss.wrap} ref={(node) => refCallback(node)}>
-
-          {slack.subMenus.map((subMenu) => (
-            <Item
-              key={subMenu.id}
-              scss={scss}
-              slack={slack}
-              sub_menu={sub_menu}
-              subMenu={subMenu}
-              switchMenu={switchMenu}
-            />
-          ))}
+          {slack.subMenus.length > 1 &&
+            slack.subMenus.map((subMenu) => (
+              <Item
+                key={subMenu.id}
+                scss={scss}
+                slack={slack}
+                sub_menu={sub_menu}
+                subMenu={subMenu}
+                switchMenu={switchMenu}
+              />
+            ))}
         </div>
       </div>
     </ul>

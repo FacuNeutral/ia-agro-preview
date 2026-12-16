@@ -1,145 +1,475 @@
-import React, { useState } from "react";
-import { NumberPanel } from "../Panels/NumberPanel";
-import scss from "../../../assets/sass/components/panels/panels.module.scss";
+import React from "react";
+import { Panel } from "../Panels/Panel";
+import * as auto from "../../../test/helpers/automatic";
+import { cantLumenes } from "../../../test/helpers/automatic2";
 
 export const Climatización = () => {
-  const [panelsList, setPanelsList] = useState([
+  const contentList = [
     {
-      value: 0.42,
-      percentValueUp: 22.5,
-      metric: "m/s",
-      icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1709026509/Agro/Panel/icons8-elemento-aire-100_1_fcd2vq.png",
-      name: "Velocidad del Aire",
+      panelId: 2,
+      homePanelId: "154",
+      size: "semi_large",
+      title: "",
+      subtitle: "",
+      description: "",
+      optionsList: [],
+      contentList: [
+        {
+          id: 1231234545,
+          childrenLayoutStyle: "semi_large_wrap",
+          wrapList: [
+            {
+              id: 3736,
+              type: "realtime_small",
+              compList: [
+                {
+                  id: 21212,
+                  title: "Temperatura Actual",
+                  value: 24,
+                  measure: "° C",
+                  icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1710972980/Agro/Panel/small/Frame_29_20_pupvcs.svg",
+                },
+                {
+                  id: 958261212,
+                  title: "Temperatura Galpón",
+                  value: 22,
+                  measure: "° C",
+                  icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1710972986/Agro/Panel/small/Frame_29_21_ds9lem.svg",
+                },
+                {
+                  id: 954328765123,
+                  title: "Humedad",
+                  value: 74,
+                  measure: "%",
+                  icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1710972983/Agro/Panel/small/Frame_29_22_qrmz3t.svg",
+                },
+                {
+                  id: 86312378903,
+                  title: "El Tiempo Ahora",
+                  value: "Ola de Calor",
+                  measure: "",
+                  icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1710973046/Agro/Panel/small/Frame_29_23_py2dc7.svg",
+                },
+              ],
+            },
+          ],
+        },
+      ],
     },
     {
-      value: 19.62,
-      percentValueUp: 2.5,
-      metric: "%",
-      icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1709026262/Agro/Panel/icons8-co2-100_mdalek.png",
-      name: "Oxígeno en el Aire",
-    },
-    {
-      value: 1.32,
-      percentValueUp: 2.51,
-      metric: "% / 3,000 ppm",
-      icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1709026262/Agro/Panel/icons8-co2-100_mdalek.png",
-      name: "Dióxido de Carbono",
-    },
+      homePanelId: "1524",
+      title: "Calidad del Aire",
+      subtitle: "Controles del Aire",
+      description: "Sensores que monitorean las variaciones en el aire.",
+      size: "large",
+      panelId: 2,
+      optionsList: [],
+      contentList: [
+        {
+          id: 45645649,
+          childrenLayoutStyle: "double_wrap",
+          wrapList: [
+            {
+              id: 21422,
+              type: "realtime_normal",
+              compList: [
+                {
+                  id: 21212,
+                  name: "Velocidad del Aire",
+                  value: 24.02,
+                  measure: "km/h",
+                  different: auto.differentAir(),
+                  yesterday: auto.yesterdayAir(),
+                  icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1710894102/Agro/Panel/normal/Frame_29_18_ai3ysu.svg",
+                },
+                {
+                  id: 21213,
+                  name: "Oxígeno en el Aire",
+                  value: 19.7,
+                  measure: "%",
+                  different: auto.differentOxygen(),
+                  yesterday: auto.yesterdayOxygen(),
+                  icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1710894093/Agro/Panel/normal/Frame_29_13_vcxhiw.svg",
+                },
+                {
+                  id: 21214,
+                  name: "Amoníaco",
+                  value: 3.2,
+                  measure: "ppm",
+                  different: auto.differentAmmonia(),
+                  yesterday: auto.yesterdayAmmonia(),
+                  icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1710894096/Agro/Panel/normal/Frame_29_14_xbkgrk.svg",
+                },
+                {
+                  id: 21225,
+                  name: "Dióxido de Carbono",
+                  value: 1.52,
+                  measure: "% / 3ppm",
+                  different: auto.differentCarbonDioxide(),
+                  yesterday: auto.yesterdayCarbonDioxide(),
 
-    {
-      value: 14.02,
-      percentValueUp: 2.5,
-      metric: "ppm",
-      icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1709026262/Agro/Panel/icons8-co2-100_mdalek.png",
-      name: "Monóxido de Carbono",
+                  icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1710894101/Agro/Panel/normal/Frame_29_17_ybcjpb.svg",
+                },
+                {
+                  id: 21216,
+                  name: "Monóxido de Carbono",
+                  value: 14.76,
+                  measure: "ppm",
+                  different: auto.differentCarbonMonoxide(),
+                  yesterday: auto.yesterdayCarbonMonoxide(),
+                  icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1710894098/Agro/Panel/normal/Frame_29_16_a1owor.svg",
+                },
+                {
+                  id: 21276,
+                  name: "Polvo respirable",
+                  value: 23.32,
+                  measure: "ppm",
+                  different: auto.differentRespirableDust(),
+                  yesterday: auto.yesterdayRespirableDust(),
+                  icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1710894128/Agro/Panel/normal/Frame_29_19_ne7pl7.svg",
+                },
+              ],
+            },
+            {
+              id: 214262,
+              type: "pie_chart",
+              compList: [
+                {
+                  id: 957348609,
+                  title: "Temperatura Actual",
+                  value: 25,
+                  measure: "° C",
+                  icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1709905170/Agro/Panel/small/Frame_29_c6js2u.svg",
+                },
+              ],
+            },
+          ],
+        },
+      ],
     },
     {
-      value: 13.32,
-      percentValueUp: 2.5,
-      metric: "ppm",
-      icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1708860308/Agro/Panel/amoniaco_k0rqsb.png",
-      name: "Amoníaco",
+      panelId: 22,
+      homePanelId: "15247",
+      size: "normal",
+      title: "Sensores de luz",
+      subtitle: "Control Lumínico",
+      description: "Mediciones del flujo luminoso",
+      optionsList: [
+        { value: "Galpón 1", color: "" },
+        { value: "Galpón 2", color: "" },
+        { value: "Silos", color: "" },
+        { value: "Hogar", color: "" },
+      ],
+
+      contentList: [
+        {
+          id: "Galpón 1",
+          childrenLayoutStyle: "scrolling_simple_wrap",
+          wrapList: [
+            {
+              id: 3736,
+              type: "sensor_de_luz",
+              compList: [
+                {
+                  id: 1,
+                  name: "Sensor 1",
+                  activeRange: "10:57 AM - 13:57",
+                  date: "10 February,2024",
+                  value: cantLumenes(),
+                  unit: "Lúmenes",
+                  icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1710293440/Agro/Panel/light_sensor/icons8-bombilla-globo-100_1_ht0qas.svg",
+                },
+                {
+                  id: 2,
+                  name: "Sensor 5",
+                  activeRange: "2:06 PM - 5:06 PM",
+                  date: "10 February,2024",
+                  value: cantLumenes(),
+                  unit: "Lúmenes",
+                  icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1710293513/Agro/Panel/light_sensor/icons8-bombilla-globo-100_1_2_o4ulk6.svg",
+                },
+                {
+                  id: 223,
+                  name: "Sensor 3",
+                  activeRange: "1:28 AM - 3:04 PM",
+                  date: "4 March,2024",
+                  value: cantLumenes(),
+                  unit: "Lúmenes",
+                  icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1710293509/Agro/Panel/light_sensor/icons8-bombilla-globo-100_1_1_pykf1j.svg",
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: "Galpón 2",
+          childrenLayoutStyle: "scrolling_simple_wrap",
+          wrapList: [
+            {
+              id: 776,
+              type: "sensor_de_luz",
+              compList: [
+                {
+                  id: 1,
+                  name: "Sensor 2",
+                  activeRange: "10:20 AM - 3:00 PM",
+                  date: "14 February,2024",
+                  value: cantLumenes(),
+                  unit: "Lúmenes",
+                  icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1710293440/Agro/Panel/light_sensor/icons8-bombilla-globo-100_1_ht0qas.svg",
+                },
+                {
+                  id: 2,
+                  name: "Sensor 4",
+                  activeRange: "10:20 AM - 3:00 PM",
+                  date: "14 February,2024",
+                  value: cantLumenes(),
+                  unit: "Lúmenes",
+                  icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1710293509/Agro/Panel/light_sensor/icons8-bombilla-globo-100_1_1_pykf1j.svg",
+                },
+                {
+                  id: 24,
+                  name: "Sensor 8",
+                  activeRange: "10:20 AM - 3:00 PM",
+                  date: "14 February,2024",
+                  value: cantLumenes(),
+                  unit: "Lúmenes",
+                  icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1710293440/Agro/Panel/light_sensor/icons8-bombilla-globo-100_1_ht0qas.svg",
+                },
+                {
+                  id: 223,
+                  name: "Sensor 6",
+                  activeRange: "10:20 AM - 3:00 PM",
+                  date: "14 February,2024",
+                  value: cantLumenes(),
+                  unit: "Lúmenes",
+                  icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1710293509/Agro/Panel/light_sensor/icons8-bombilla-globo-100_1_1_pykf1j.svg",
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: "Silos",
+          childrenLayoutStyle: "scrolling_simple_wrap",
+          wrapList: [
+            {
+              id: 3736,
+              type: "sensor_de_luz",
+              compList: [
+                {
+                  id: 2,
+                  name: "Sensor 10",
+                  activeRange: "10:20 AM - 3:00 PM",
+                  date: "14 February,2024",
+                  value: cantLumenes(),
+                  unit: "Lúmenes",
+                  icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1710293509/Agro/Panel/light_sensor/icons8-bombilla-globo-100_1_1_pykf1j.svg",
+                },
+                {
+                  id: 24,
+                  name: "Sensor 12",
+                  activeRange: "10:20 AM - 3:00 PM",
+                  date: "14 February,2024",
+                  value: cantLumenes(),
+                  unit: "Lúmenes",
+                  icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1710293440/Agro/Panel/light_sensor/icons8-bombilla-globo-100_1_ht0qas.svg",
+                },
+                {
+                  id: 223,
+                  name: "Sensor 11",
+                  activeRange: "10:20 AM - 3:00 PM",
+                  date: "14 February,2024",
+                  value: cantLumenes(),
+                  unit: "Lúmenes",
+                  icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1710293513/Agro/Panel/light_sensor/icons8-bombilla-globo-100_1_2_o4ulk6.svg",
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: "Hogar",
+          childrenLayoutStyle: "scrolling_simple_wrap",
+          wrapList: [
+            {
+              id: 776,
+              type: "sensor_de_luz",
+              compList: [
+                {
+                  id: 1,
+                  name: "Sensor 14",
+                  activeRange: "10:20 AM - 3:00 PM",
+                  date: "14 February,2024",
+                  value: cantLumenes(),
+                  unit: "Lúmenes",
+                  icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1710293440/Agro/Panel/light_sensor/icons8-bombilla-globo-100_1_ht0qas.svg",
+                },
+                {
+                  id: 2,
+                  name: "Sensor 15",
+                  activeRange: "10:20 AM - 3:00 PM",
+                  date: "14 February,2024",
+                  value: cantLumenes(),
+                  unit: "Lúmenes",
+                  icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1710293509/Agro/Panel/light_sensor/icons8-bombilla-globo-100_1_1_pykf1j.svg",
+                },
+              ],
+            },
+          ],
+        },
+      ],
     },
     {
-      value: 50.32,
-      percentValueUp: 2.5,
-      metric: "%",
-      icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1709026355/Agro/Panel/icons8-humedad-100_mjhvtl.png",
-      name: "Humedad Relativa",
+      homePanelId: "152904",
+      title: "Temperatura",
+      subtitle: "Medición del Ambiente",
+      description: "Gráficas semanales representadas en Celsius",
+      size: "normal",
+      panelId: 2,
+      childrenLayoutStyle: "simple_wrap",
+      optionsList: [
+        { value: "Semana 1", color: "#2196F3" },
+        { value: "Semana 2", color: "#0FCA7A" },
+        { value: "Semana 3", color: "#F7A23B" },
+        { value: "Semana 4", color: "#F75D5F" },
+      ],
+      contentList: [
+        {
+          id: "Semana 1",
+          childrenLayoutStyle: "simple_wrap",
+          wrapList: [
+            {
+              id: 3736,
+              type: "temperatura",
+              compList: [
+                {
+                  id: 231,
+                  colorLine: "#2196F3",
+                  colorTop: "#00C7F2",
+                  colorBottom: "rgba(0, 198, 242, 0.27)",
+                  dateList: [
+                    {
+                      label: "01/03",
+                    },
+                    {
+                      label: "02/03",
+                    },
+                    {
+                      label: "03/03",
+                    },
+                    {
+                      label: "04/03",
+                    },
+                    {
+                      label: "05/03",
+                    },
+                    {
+                      label: "06/03",
+                    },
+                    {
+                      label: "07/03",
+                    },
+                  ],
+                  valueList: [17, 25, 28, 26, 24, 20, 18],
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: "Semana 2",
+          childrenLayoutStyle: "simple_wrap",
+          wrapList: [
+            {
+              id: 3736,
+              type: "temperatura",
+              compList: [
+                {
+                  id: 234771,
+                  colorLine: "#0FCA7A",
+                  colorTop: "#29e493",
+                  colorBottom: "rgba(41, 228, 147, 0.28)",
+                  dateList: [
+                    { label: "08/03" },
+                    { label: "09/03" },
+                    { label: "10/03" },
+                    { label: "11/03" },
+                    { label: "12/03" },
+                    { label: "13/03" },
+                    { label: "14/03" },
+                  ],
+                  valueList: [21, 24, 27, 25, 23, 19, 20],
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: "Semana 3",
+          childrenLayoutStyle: "simple_wrap",
+          wrapList: [
+            {
+              id: 3736,
+              type: "temperatura",
+              compList: [
+                {
+                  id: 882341,
+                  colorLine: "#F7A23B",
+                  colorTop: "#f4ab51",
+                  colorBottom: "rgba(244, 172, 84, 0.22)",
+                  dateList: [
+                    { label: "15/03" },
+                    { label: "16/03" },
+                    { label: "17/03" },
+                    { label: "18/03" },
+                    { label: "19/03" },
+                    { label: "20/03" },
+                    { label: "21/03" },
+                  ],
+                  valueList: [20, 23, 20, 24, 22, 18, 16],
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: "Semana 4",
+          childrenLayoutStyle: "simple_wrap",
+          wrapList: [
+            {
+              id: 3736,
+              type: "temperatura",
+              compList: [
+                {
+                  id: 2341,
+                  colorLine: "#F75D5F",
+                  colorTop: "#e16b6b",
+                  colorBottom: "rgba(247, 93, 96, 0.24)",
+                  dateList: [
+                    { label: "22/03" },
+                    { label: "23/03" },
+                    { label: "24/03" },
+                    { label: "25/03" },
+                    { label: "26/03" },
+                    { label: "27/03" },
+                    { label: "28/03" },
+                  ],
+                  valueList: [19, 16, 12, 18, 21, 15, 12],
+                },
+              ],
+            },
+          ],
+        },
+      ],
     },
-    {
-      value: 4.28,
-      percentValueUp: 2.5,
-      metric: "mg/m₃",
-      icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1709026396/Agro/Panel/icons8-polvo-100_djjogq.png",
-      name: "Polvo Respirable",
-    },
-  ]);
+  ];
 
   return (
     <>
-      <div className={scss.panel}>
-        <div className={scss.title}>
-          <p>Calidad del Aire</p>
-        </div>
-        <div className={scss.content_panel}>
-          {panelsList.length > 0 &&
-            panelsList.map((panel) => (
-              <NumberPanel key={panel.name} {...panel} />
-            ))}
-        </div>
-      </div>
-
-      {/* TEMPERATURA */}
-      <div className={scss.panel} style={{ padding: 0, gap: 0 }}>
-        <div
-          className={scss.title}
-          style={{
-            borderBottom: "1px solid #E2E8F0",
-          }}
-        >
-          <p>Temperatura</p>
-          <p className={scss.value}>30°</p>
-          <div className={scss.icon}>
-            <img
-              src={
-                "https://res.cloudinary.com/dz9smi3nc/image/upload/v1709028070/Agro/Panel/icons8-termometro-100_1_wu3uff.png"
-              }
-              alt="logo"
-            />
-          </div>
-        </div>
-        <div className={scss.content_panel} style={{ padding: "1.26rem" }}>
-          <div className={scss.icon}>
-            <img
-              src={
-                "https://res.cloudinary.com/dz9smi3nc/image/upload/v1709027216/Agro/Panel/Div_apexchartsio8ohsmuf_cc31j2.png"
-              }
-              alt="logo"
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* SENSORES */}
-
-      <div
-        className={scss.panel}
-        style={{ padding: 0, gap: 0, width: "62.4rem" }}
-      >
-        <div
-          className={scss.title}
-          style={{
-            borderBottom: "1px solid #E2E8F0",
-          }}
-        >
-          <p>Senores de Luz</p>
-          <div className={scss.icon}>
-            <img
-              src={
-                "https://res.cloudinary.com/dz9smi3nc/image/upload/v1709029573/Agro/Panel/icons8-sensor-100_qlra83.png"
-              }
-              alt="logo"
-            />
-          </div>
-        </div>
-        <div className={scss.alert_content_panel}>
-          <div className={scss.icon}>
-            <img
-              src={
-                "https://res.cloudinary.com/dz9smi3nc/image/upload/v1709030965/Agro/Panel/Frame_5_2_jsdysr.png"
-              }
-              alt="logo"
-            />
-          </div>
-
-          <div className={scss.list_values}>
-            <p>24.02 lum</p>
-            <p>23.02 lum</p>
-            <p>21.02 lum</p>
-          </div>
-        </div>
-      </div>
+      {contentList.map((panel) => (
+        <Panel key={panel.homePanelId} {...panel} />
+      ))}
     </>
   );
 };

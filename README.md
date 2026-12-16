@@ -43,17 +43,17 @@
 <a id="gallery"></a>
 ## Prototype gallery · Galería del prototipo
 
-Five full-screen views of the public Month 2 prototype with simulated data.
+Five full-screen views of the public prototype with simulated data. Sign in with username `demo` and password `demo`.
 
-Cinco vistas completas del prototipo público del segundo mes con datos simulados.
+Cinco vistas completas del prototipo público con datos simulados. Ingresá con el usuario `demo` y la contraseña `demo`.
 
 **Air quality, temperature and lighting · Calidad del aire, temperatura e iluminación**
 
 [![Air quality, temperature and lighting / Calidad del aire, temperatura e iluminación](docs/preview/climate.png)](docs/preview/climate.png)
 
-**Chicken weights, house temperature and feed storage · Pesajes, temperatura del galpón y almacenamiento de alimento**
+**Water supply and silo conditions · Suministro de agua y condiciones de los silos**
 
-[![Chicken weights, house temperature and feed storage / Pesajes, temperatura del galpón y almacenamiento de alimento](docs/preview/supply.png)](docs/preview/supply.png)
+[![Water supply and silo conditions / Suministro de agua y condiciones de los silos](docs/preview/supply.png)](docs/preview/supply.png)
 
 **Monitoring devices · Dispositivos de monitoreo**
 
@@ -63,9 +63,9 @@ Cinco vistas completas del prototipo público del segundo mes con datos simulado
 
 [![Alert status / Estado de las alertas](docs/preview/alerts.png)](docs/preview/alerts.png)
 
-**Home screen and navigation · Pantalla de inicio y navegación**
+**Dashboard setup guide · Guía de configuración del panel**
 
-[![Home screen and navigation / Pantalla de inicio y navegación](docs/preview/dashboard.png)](docs/preview/dashboard.png)
+[![Dashboard setup guide / Guía de configuración del panel](docs/preview/dashboard.png)](docs/preview/dashboard.png)
 
 ---
 
@@ -93,19 +93,15 @@ Showcase the potential of an intelligent monitoring platform for the poultry ind
 - Respirable dust indicators.
 - Lighting level visualization.
 
-#### 🌾 Supply and Production
+#### 💧 Water Supply and Silos
 
-- Chicken weight visualization.
-- Poultry house temperature.
-- Feed storage indicators.
+- Water levels in tanks and cisterns.
+- Weekly temperature and humidity charts for silos.
 
 #### 📡 Devices and Sensors
 
-- Monitoring device dashboard.
-- Thermometers, hygrometers, and barometers.
-- Light and water volume sensors.
-- Gas and oxygen meters.
-- Rain gauges.
+- Device types, locations and connection status.
+- Thermometers, humidity and light sensors, and gas meters.
 
 #### 🔔 Alert System
 
@@ -173,19 +169,15 @@ Demostrar el potencial de una plataforma de monitoreo inteligente aplicada a la 
 - Indicadores de partículas de polvo respirable.
 - Visualización de niveles de iluminación.
 
-#### 🌾 Abastecimiento y producción
+#### 💧 Abastecimiento de agua y silos
 
-- Visualización de pesajes de pollos.
-- Temperatura de los galpones.
-- Indicadores de almacenamiento de alimentos.
+- Niveles de agua en tanques y cisternas.
+- Gráficos semanales de temperatura y humedad de los silos.
 
 #### 📡 Dispositivos y sensores
 
-- Panel de dispositivos de monitoreo.
-- Termómetros, higrómetros y barómetros.
-- Sensores de iluminación y volumen de agua.
-- Medidores de gases y oxígeno.
-- Pluviómetros.
+- Tipo, ubicación y estado de conexión de los dispositivos.
+- Termómetros, sensores de humedad y luz, y medidores de gases.
 
 #### 🔔 Sistema de alertas
 

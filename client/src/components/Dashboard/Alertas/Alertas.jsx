@@ -1,55 +1,103 @@
-import React from "react";
-import { NumberPanel } from "../Panels/NumberPanel";
+import React, { useEffect, useState } from "react";
+import { NumberPanel } from "../Panels/NumberPanel/NumberPanel";
 import scss from "../../../assets/sass/components/panels/panels.module.scss";
+import { Panel } from "../Panels/Panel";
 
 export const Alertas = () => {
+  const contentList = [
+    {
+      panelId: 2,
+      homePanelId: "154",
+      size: "semi_large",
+      title: "",
+      subtitle: "",
+      description: "",
+      optionsList: [],
+      contentList: [
+        {
+          id: 1231234545,
+          childrenLayoutStyle: "semi_large_wrap",
+          wrapList: [
+            {
+              id: 3736,
+              type: "realtime_small",
+              compList: [
+                {
+                  id: 21212,
+                  title: "Temperatura Actual",
+                  value: 24,
+                  measure: "° C",
+                  icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1710972980/Agro/Panel/small/Frame_29_20_pupvcs.svg",
+                },
+                {
+                  id: 958261212,
+                  title: "Temperatura Galpón",
+                  value: 22,
+                  measure: "° C",
+                  icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1710972986/Agro/Panel/small/Frame_29_21_ds9lem.svg",
+                },
+                {
+                  id: 954328765123,
+                  title: "Humedad",
+                  value: 74,
+                  measure: "%",
+                  icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1710972983/Agro/Panel/small/Frame_29_22_qrmz3t.svg",
+                },
+                {
+                  id: 86312378903,
+                  title: "El Tiempo Ahora",
+                  value: "Ola de Calor",
+                  measure: "",
+                  icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1710973046/Agro/Panel/small/Frame_29_23_py2dc7.svg",
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  ];
+  const [windowWidth, setWindowWidth] = useState(window.innerWidth);
+
+  const handleResize = () => {
+    setWindowWidth(window.innerWidth);
+  };
+
+  useEffect(() => {
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
   return (
     <>
+      {contentList.map((panel) => (
+        <Panel key={panel.homePanelId} {...panel} />
+      ))}
       <div
-        className={scss.panel}
-        style={{ padding: 0, gap: 0, width: "120rem" }}
+        style={{
+          position: "relative",
+          width: "140rem",
+          minWidth: "76rem",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          margin: "2.5rem",
+          objectFit: "cover",
+          borderRadius: "1rem",
+          overflow: "hidden",
+        }}
       >
-        <div
-          className={scss.title}
-          style={{
-            borderBottom: "1px solid #E2E8F0",
-          }}
-        >
-          <p>Alertas</p>
-          <div className={scss.icon}>
-            <img
-              src={
-                "https://res.cloudinary.com/dz9smi3nc/image/upload/v1709035587/Agro/Panel/alert-28_ksgnxc.png"
-              }
-              alt="logo"
-            />
-          </div>
-        </div>
-        <div className={scss.alert_content_panel}>
-          <div className={scss.icon} style={{ paddingLeft: "2rem" }}>
-            <img
-              src={
-                "https://res.cloudinary.com/dz9smi3nc/image/upload/v1709035429/Agro/Panel/Div_flex_wgvnp6.png"
-              }
-              alt="logo"
-            />
-          </div>
-
-          <div
-            className={scss.list_values}
-            style={{
-              paddingTop: "0.4rem",
-              gap: "4rem",
-              alignItems: "flex-end",
-            }}
-          >
-            <button style={{ backgroundColor: "#10b98123" }}>En curso</button>
-            <button style={{ backgroundColor: "#103db923" }}>Próximo</button>
-            <button style={{ backgroundColor: "rgba(185, 16, 41, 0.14)" }}>
-              Finalizada
-            </button>
-          </div>
-        </div>
+        <img
+          src={
+            windowWidth < 1620
+              ? "https://res.cloudinary.com/dz9smi3nc/image/upload/v1711065774/Agro/Panel/Frame_2610520_2_z5ryyo.png"
+              : "https://res.cloudinary.com/dz9smi3nc/image/upload/v1711065689/Agro/Panel/Frame_2610515_2_suq0oc.png"
+          }
+          alt="Panel"
+        />
       </div>
     </>
   );

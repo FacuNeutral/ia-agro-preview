@@ -18,10 +18,12 @@ export const useStyleManager = () => {
     return { refCallback, elementSize };
   };
 
-  compiler.setActiveStyle = (condition = true, primaryClass, secondClass) => {
+  compiler.setActiveStyle = (condition = true, primaryClass, secondClass = false,) => {
     if (condition) {
+      if (secondClass === false) return primaryClass;
       return `${primaryClass} ${secondClass}`;
     } else {
+      if (secondClass === false) return "";
       return primaryClass;
     }
   };

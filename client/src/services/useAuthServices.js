@@ -1,31 +1,59 @@
+//! NO SE USA O SE USARÁ LUEGO...
+
 import React from "react";
 import axios from "axios";
 import { useRedux } from "../redux/reducer/useRedux";
 
 export const authReducer = {
   user: {
-    name: "",
-    password: "",
+    name: "demo",
+    password: "demo",
   },
-  products: ["!sdsd", "sdsd"],
+  error_login: false,
+  logged: false,
 };
 
+//localStorage : logged: true
 export const useAuthServices = () => {
   const { auth, setAuth } = { ...useRedux("auth") };
   const services = { auth, setAuth };
 
-  // Add your services (or redux actions)...
-
   services.loadLogin = (name, password) => {
-    setAuth(
-      { user: { name: "rama piola", password: "2323" } },
-      "CHANGE_USER_NAME"
-    );
+    if (name === auth.user.name && password === auth.user.password) {
+      setAuth(
+        { logged: true, error_login: false, user: { name: name, password: password } },
+        "LOGIN_USER"
+      );
+      localStorage.setItem("logged", true);
+
+    }
+    if (name !== auth.user.name || password !== auth.user.password) {
+      setAuth(
+        { error_login: true, logged: false },
+        "LOGGIN_ERROR"
+      );
+    }
   };
 
-  services.changeUserName = () => {
-    setAuth({ user: { name: "Sion" } }, "CHANGE_USER_NAME");
+
+  services.checkLogin = () => {
+    if (localStorage.getItem("logged") === "true") {
+      setAuth({ logged: true }, "CHECK_LOGIN")
+    }
+  }
+
+
+  services.logout = () => {
+    const { name, password } = auth.user;
+
+    localStorage.setItem("logged", false);
+    setAuth(
+      { logged: false, user: { name: name, password: password } },
+      "LOGOUT"
+    );
+
   };
+
 
   return services;
 };

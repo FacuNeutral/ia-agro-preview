@@ -4,12 +4,15 @@
 @import "../../utilities/border";
 
 .header {
-    position: absolute;
+    position: fixed;
     top: 0;
-    z-index: 20;
+    z-index: 21;
     @include dim_width(calc(100% - 29rem));
     @include dim_height(8rem);
-    background-color: var(--white-color);
+    background-color: var(--normal-blue-color);
+    box-shadow: 4px 2px 6px #00000033;
+    transition: 0.2s linear;
+    animation: opacity 1s alternate;
 
     nav {
 
@@ -18,7 +21,7 @@
         @include font_Inter(base, normal, semibold);
         @include flex(space-between, center, row, 1.5rem);
         padding: 0 3rem;
-        color: var(--normal-blue-color);
+        color: var(--light-blue-color);
 
         ul {
             margin: 0;
@@ -33,11 +36,39 @@
                 cursor: pointer;
 
                 .user_info {
+
                     p:nth-child(2) {
-                        color: var(--hover-blue-color);
+                        color: var(--white-color);
                     }
 
                 }
+
+                .switch_dark_mode {
+                    @include dim_width(5.6rem);
+                    @include dim_height(3rem);
+                    @include flex();
+                    background-color: var(--light-blue-color);
+                    border-radius: 2rem;
+                    padding: 0 0.4rem;
+                    transition: 0.1s linear;
+
+
+                    .circle {
+                        @include dim_width(2.4rem);
+                        @include dim_height(2.4rem);
+                        @include flex();
+                        background-color: var(--white-color);
+                        border-radius: 2rem;
+
+                        img {
+                            @include dim_width(1.5rem);
+                            @include dim_height(1.5rem);
+                            object-fit: cover;
+                        }
+                    }
+                }
+
+
 
                 .icon {
                     // @include dim_width(3rem);
@@ -72,6 +103,21 @@
 
     }
 
+}
 
+@media (max-width: 850px) {
+    .user_info {
+        display: none;
+    }
 
+}
+
+@keyframes opacity {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
 }

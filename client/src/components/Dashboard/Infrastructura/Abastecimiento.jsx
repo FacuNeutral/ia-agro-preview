@@ -1,127 +1,206 @@
 import React from "react";
-import { NumberPanel } from "../Panels/NumberPanel";
-import scss from "../../../assets/sass/components/panels/panels.module.scss";
+import { Panel } from "../Panels/Panel";
+import * as auto from "../../../test/helpers/automatic";
+import { cantLumenes } from "../../../test/helpers/automatic2";
+import { v4 as uuidv4 } from "uuid";
 
 export const Abastecimiento = () => {
+  const contentList = [
+    {
+      panelId: 2,
+      homePanelId: "154",
+      size: "semi_large",
+      title: "",
+      subtitle: "",
+      description: "",
+      optionsList: [],
+      contentList: [
+        {
+          id: 1231234545,
+          childrenLayoutStyle: "semi_large_wrap",
+          wrapList: [
+            {
+              id: 3736,
+              type: "realtime_small",
+              compList: [
+                {
+                  id: 21212,
+                  title: "Temperatura Actual",
+                  value: 24,
+                  measure: "° C",
+                  icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1710972980/Agro/Panel/small/Frame_29_20_pupvcs.svg",
+                },
+                {
+                  id: 958261212,
+                  title: "Temperatura Galpón",
+                  value: 22,
+                  measure: "° C",
+                  icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1710972986/Agro/Panel/small/Frame_29_21_ds9lem.svg",
+                },
+                {
+                  id: 954328765123,
+                  title: "Humedad",
+                  value: 74,
+                  measure: "%",
+                  icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1710972983/Agro/Panel/small/Frame_29_22_qrmz3t.svg",
+                },
+                {
+                  id: 86312378903,
+                  title: "El Tiempo Ahora",
+                  value: "Ola de Calor",
+                  measure: "",
+                  icon: "https://res.cloudinary.com/dz9smi3nc/image/upload/v1710973046/Agro/Panel/small/Frame_29_23_py2dc7.svg",
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      panelId: 22,
+      homePanelId: "15247",
+      size: "normal",
+      title: "Suministro de Agua",
+      subtitle: "Volumen",
+      description: "Monitoreo que asegura un flujo de agua limpia y fresca.",
+      optionsList: [
+        { value: "Nivel de Reserva", color: "" },
+        { value: "Temperatura", color: "" },
+        { value: "Flujo de Agua", color: "" },
+      ],
+
+      contentList: [
+        {
+          id: "Nivel de Reserva",
+          childrenLayoutStyle: "scrolling_simple_wrap",
+          wrapList: [
+            {
+              id: uuidv4(),
+              type: "flujo_de_agua",
+              compList: [{}],
+            },
+          ],
+        },
+        {
+          id: "Temperatura",
+          childrenLayoutStyle: "scrolling_simple_wrap",
+          wrapList: [
+            {
+              id: uuidv4(),
+              type: "sensor_de_luz",
+              compList: [],
+            },
+          ],
+        },
+        {
+          id: "Flujo de Agua",
+          childrenLayoutStyle: "scrolling_simple_wrap",
+          wrapList: [
+            {
+              id: uuidv4(),
+              type: "sensor_de_luz",
+              compList: [],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      homePanelId: "152904",
+      title: "Temperatura y Humedad",
+      subtitle: "Medición de silos",
+      description: "Mediciones de temperatura y humedad en los silos.",
+      size: "normal",
+      panelId: 2,
+      childrenLayoutStyle: "simple_wrap",
+      optionsList: [
+        { value: "Temperatura", color: "#2196F3" },
+        { value: "Humedad", color: "#0FCA7A" },
+      ],
+      //$Ajustar
+      contentList: [
+        {
+          id: "Temperatura",
+          childrenLayoutStyle: "simple_wrap",
+          wrapList: [
+            {
+              id: 3736,
+              type: "temperatura",
+              compList: [
+                {
+                  id: 231,
+                  colorLine: "#2196F3",
+                  colorTop: "#00C7F2",
+                  colorBottom: "rgba(0, 198, 242, 0.27)",
+                  dateList: [
+                    {
+                      label: "01/03",
+                    },
+                    {
+                      label: "02/03",
+                    },
+                    {
+                      label: "03/03",
+                    },
+                    {
+                      label: "04/03",
+                    },
+                    {
+                      label: "05/03",
+                    },
+                    {
+                      label: "06/03",
+                    },
+                    {
+                      label: "07/03",
+                    },
+                  ],
+                  valueList: [22, 22, 21, 20, 19, 23, 25],
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: "Humedad",
+          childrenLayoutStyle: "simple_wrap",
+          wrapList: [
+            {
+              id: 3736,
+              type: "humedad",
+              compList: [
+                {
+                  id: 234771,
+                  colorLine: "#0FCA7A",
+                  colorTop: "#29e493",
+                  colorBottom: "rgba(41, 228, 147, 0.28)",
+                  minValue: 0,
+                  maxValue: 100,
+                  dateList: [
+                    { label: "08/03" },
+                    { label: "09/03" },
+                    { label: "10/03" },
+                    { label: "11/03" },
+                    { label: "12/03" },
+                    { label: "13/03" },
+                    { label: "14/03" },
+                  ],
+                  valueList: [97, 77, 74, 67, 78, 70, 66],
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  ];
+
   return (
     <>
-      {/* SENSORES */}
-
-      <div
-        className={scss.panel}
-        style={{ padding: 0, gap: 0, width: "37.4rem", height: "34.4rem" }}
-      >
-        <div
-          className={scss.title}
-          style={{
-            borderBottom: "1px solid #E2E8F0",
-          }}
-        >
-          <p>Pesajes de Pollo</p>
-          <div className={scss.icon}>
-            <img
-              src={
-                "https://res.cloudinary.com/dz9smi3nc/image/upload/v1709032068/Agro/Panel/icons8-balanza-100_cgr3mc.png"
-              }
-              alt="logo"
-            />
-          </div>
-        </div>
-        <div className={scss.alert_content_panel}>
-          <div className={scss.icon}>
-            <img
-              src={
-                "https://res.cloudinary.com/dz9smi3nc/image/upload/v1709031946/Agro/Panel/Frame_8_1_sdecnz.png"
-              }
-              alt="logo"
-            />
-          </div>
-
-          <div
-            className={scss.list_values}
-            style={{
-              marginTop: "1.3rem",
-              gap: "6rem",
-              justifyContent: "flex-start",
-            }}
-          >
-            <p>24.02 lum</p>
-            <p>23.02 lum</p>
-            <p>21.02 lum</p>
-          </div>
-        </div>
-      </div>
-
-      {/* TEMPERATURA */}
-      <div className={scss.panel} style={{ padding: 0, gap: 0 }}>
-        <div
-          className={scss.title}
-          style={{
-            borderBottom: "1px solid #E2E8F0",
-          }}
-        >
-          <p>Temp. Galpón</p>
-          <p className={scss.value}>30°</p>
-          <div className={scss.icon}>
-            <img
-              src={
-                "https://res.cloudinary.com/dz9smi3nc/image/upload/v1709028070/Agro/Panel/icons8-termometro-100_1_wu3uff.png"
-              }
-              alt="logo"
-            />
-          </div>
-        </div>
-        <div className={scss.content_panel} style={{ padding: "1.26rem" }}>
-          <div className={scss.icon}>
-            <img
-              src={
-                "https://res.cloudinary.com/dz9smi3nc/image/upload/v1709027216/Agro/Panel/Div_apexchartsio8ohsmuf_cc31j2.png"
-              }
-              alt="logo"
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* SENSORES */}
-
-      <div
-        className={scss.panel}
-        style={{ padding: 0, gap: 0, width: "62.4rem" }}
-      >
-        <div
-          className={scss.title}
-          style={{
-            borderBottom: "1px solid #E2E8F0",
-          }}
-        >
-          <p>Almacenamiento de alimentos</p>
-          <div className={scss.icon}>
-            <img
-              src={
-                "https://res.cloudinary.com/dz9smi3nc/image/upload/v1709033028/Agro/Panel/icons8-silo-100_1_c0csdz.png"
-              }
-              alt="logo"
-            />
-          </div>
-        </div>
-        <div className={scss.alert_content_panel}>
-          <div className={scss.icon}>
-            <img
-              src={
-                "https://res.cloudinary.com/dz9smi3nc/image/upload/v1709032976/Agro/Panel/Frame_5_4_dim9ub.png"
-              }
-              alt="logo"
-            />
-          </div>
-
-          <div className={scss.list_values}>
-            <p>23 kg</p>
-            <p>25 kg</p>
-            <p>21 kg</p>
-          </div>
-        </div>
-      </div>
+      {contentList.map((panel) => (
+        <Panel key={panel.homePanelId} {...panel} />
+      ))}
     </>
   );
 };

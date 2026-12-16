@@ -5,12 +5,11 @@
 
 
 
-.slide_bar:hover {
-    // transform: translateX(-29rem);
-
-}
+.slide_bar:hover {}
 
 .slide_bar_container {
+    transition: transform linear 0.2s;
+    z-index: 2;
     position: fixed;
     top: 0;
     left: 0;
@@ -18,6 +17,8 @@
     @include dim_height();
     @include flex(space-between, center, column);
     background-color: var(--normal-blue-color);
+    animation: opacity 1s alternate;
+
 }
 
 .slide_bar {
@@ -36,16 +37,16 @@
         // @include dim_height(8rem);
         @include flex($gap :1rem);
         @include font_Inter(base, medium, semibold);
-        padding: 2.13rem 0;
+        padding: 1.3rem 0;
         // border-bottom: 1px solid var(--secondary-color);
 
         .logo {
-            @include dim_width(4rem);
-            @include dim_height();
+            @include dim_width();
+            @include dim_height(6rem);
             @include flex();
 
             img {
-                @include image();
+                @include image(15rem, 100%, contain);
             }
         }
     }
@@ -174,5 +175,15 @@
             cursor: pointer;
             @include image();
         }
+    }
+}
+
+@keyframes opacity {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
     }
 }
