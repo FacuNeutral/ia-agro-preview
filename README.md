@@ -1,5 +1,15 @@
 # 🌱 iAgro — Legacy Demo
 
+### Private project timeline · 8 months
+
+| Period | Milestone |
+| --- | --- |
+| **Weeks 1–2** | Studied the client's business and drafted the initial designs. |
+| **Month 2** | Built the prototype and finalized the core product concept. |
+| **Month 6** | Completed development. The full product was ready for production. |
+| **Months 6–8** | Maintained the product and updated it for **2 clients**. |
+| **Month 8** | Reached **20 paying clients** two months after the product was ready for production. |
+
 **Poultry Farm Monitoring Dashboard · AgTech · Proof of Concept**
 
 ![React](https://img.shields.io/badge/React_18-20232A?style=flat-square&logo=react&logoColor=61DAFB)
